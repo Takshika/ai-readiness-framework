@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Readiness Transformation | IKNS Capstone 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Mono:wght@300;400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --deep-blue: #1a2942;
+            --accent-blue: #2d5a9f;
+            --light-blue: #5b8fd9;
+            --cream: #f8f6f1;
+            --gold: #d4af37;
+            --slate: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--cream);
+            color: var(--navy);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 1000;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--deep-blue) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(93, 143, 217, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 4rem 2rem;
+            text-align: center;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            animation: fadeInUp 1.2s ease-out 0.2s backwards;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 1.2s ease-out 0.4s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--light-blue);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease-out 0.6s backwards;
+        }
+
+        .team-intro {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.2rem 2rem;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1.2s ease-out 0.8s backwards;
+        }
+
+        .team-members {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member-name {
+            font-size: 1rem;
+            color: var(--cream);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-member-role {
+            font-size: 0.75rem;
+            color: var(--slate);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            color: var(--navy);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: var(--white);
+        }
+
+        .traps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .trap-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-left: 4px solid var(--accent-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .trap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .trap-number {
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .trap-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .trap-description {
+            font-size: 0.95rem;
+            color: var(--slate);
+            line-height: 1.8;
+        }
+
+        .symptoms-box {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 3rem;
+            margin-top: 4rem;
+            border-radius: 4px;
+        }
+
+        .symptoms-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .symptom-item {
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--gold);
+        }
+
+        /* Framework Section */
+        .framework-section {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+        }
+
+        .framework-intro {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 2rem auto 4rem;
+            text-align: center;
+            color: var(--slate);
+        }
+
+        .layers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .layer-card {
+            background: var(--white);
+            border: 2px solid var(--navy);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .layer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .layer-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .layer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .layer-number {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--cream);
+            -webkit-text-stroke: 2px var(--navy);
+        }
+
+        .layer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .layer-description {
+            font-size: 0.95rem;
+            color: var(--slate);
+            line-height: 1.8;
+        }
+
+        /* Principles Grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .principle-card {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .principle-card:hover::before {
+            left: 100%;
+        }
+
+        .principle-number {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .principle-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Components Section */
+        .components-section {
+            background: var(--navy);
+            color: var(--cream);
+        }
+
+        .components-section h2 {
+            color: var(--cream);
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .component-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .component-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold);
+        }
+
+        .component-title {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .component-desc {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--light-blue);
+        }
+
+        /* Governance Section */
+
+
+        /* Metrics Section */
+        .metrics-section {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--navy) 100%);
+            color: var(--cream);
+        }
+
+        .metrics-section h2 {
+            color: var(--cream);
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--light-blue);
+            margin-bottom: 1rem;
+        }
+
+        .metric-detail {
+            font-size: 0.85rem;
+            color: var(--cream);
+            line-height: 1.6;
+        }
+
+        .savings-highlight {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 3rem;
+            margin-top: 3rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .savings-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .savings-desc {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--cream);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+
+        .footer-team {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-year {
+            font-size: 0.85rem;
+            color: var(--slate);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .gov-level {
+                grid-template-columns: 1fr;
+            }
+
+            .team-members {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <h1>AI Readiness Transformation</h1>
+            <p class="hero-subtitle">Aligning for sustainable AI success</p>
+            <div class="team-intro">
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="team-member-name">Karina Castolo Rodriguez</div>
+                        <div class="team-member-role">Strategist</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-member-name">Takshika Jambhule</div>
+                        <div class="team-member-role">Strategist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="problem-section">
+        <h2>The Challenge</h2>
+        <p style="font-size: 1.2rem; max-width: 900px; margin: 2rem 0; color: var(--slate);">
+            Organizations fall into three critical traps when implementing agentic AI. Our clients approach us with technical challenges. Through our analysis, we discovered something deeper: the need to develop integrative strategies and implementations that align People, Process, and Technology.
+        </p>
+
+        <div class="traps-grid">
+            <div class="trap-card">
+                <div class="trap-number">01</div>
+                <div class="trap-title">Knowledge Infrastructure Assumption</div>
+                <div class="trap-description">
+                    Organizations assume knowledge infrastructure already exists—when most lack basic knowledge management systems.
+                </div>
+            </div>
+            <div class="trap-card">
+                <div class="trap-number">02</div>
+                <div class="trap-title">Workflow Automation Belief</div>
+                <div class="trap-description">
+                    They believe workflow automation can manage complexity—missing critical feedback loops and cascading effects.
+                </div>
+            </div>
+            <div class="trap-card">
+                <div class="trap-number">03</div>
+                <div class="trap-title">Human Capability Oversight</div>
+                <div class="trap-description">
+                    They treat human capability preservation as a non-technical issue—leading to erosion of expertise and judgment.
+                </div>
+            </div>
+        </div>
+
+        <div class="symptoms-box">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--gold);">Current Symptoms</h3>
+            <div class="symptoms-list">
+                <div class="symptom-item">
+                    <strong>Fragmented Information Ecosystem</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Knowledge scattered across systems with no unified access layer</p>
+                </div>
+                <div class="symptom-item">
+                    <strong>Over-Reliance on Technical Efficiency</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Prioritizing speed over sustainable, governed processes</p>
+                </div>
+                <div class="symptom-item">
+                    <strong>Functional Isolation</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Teams operating in silos without coordinated workflows</p>
+                </div>
+                <div class="symptom-item">
+                    <strong>Inconsistent Metadata & Documentation</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Lack of standardization preventing reliable AI retrieval</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Overview -->
+    <section class="framework-section">
+        <h2>The Framework</h2>
+        <p class="framework-intro">
+            An integrative framework for responsible and sustainable AI success—addressing not just the technology, but how knowledge is structured, how people adopt it, and how the system evolves.
+        </p>
+
+        <div class="layers-container">
+            <div class="layer-card">
+                <div class="layer-number">01</div>
+                <div class="layer-title">Knowledge Architecture</div>
+                <div class="layer-description">
+                    How knowledge is structured, classified, and connected for accurate, explainable retrieval by humans and AI.
+                </div>
+            </div>
+            <div class="layer-card">
+                <div class="layer-number">02</div>
+                <div class="layer-title">Technical Platform</div>
+                <div class="layer-description">
+                    The technical backbone that supports data governance and agent deployment with security and reliability.
+                </div>
+            </div>
+            <div class="layer-card">
+                <div class="layer-number">03</div>
+                <div class="layer-title">Adaptive Adoption</div>
+                <div class="layer-description">
+                    Where people, processes, and governance prepare the organization to use AI reliably and sustainably.
+                </div>
+            </div>
+            <div class="layer-card">
+                <div class="layer-number">04</div>
+                <div class="layer-title">Continuous Improvement</div>
+                <div class="layer-description">
+                    Metrics and future-proofing mechanisms that ensure the system evolves with organizational needs.
+                </div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 2rem; margin-top: 5rem; margin-bottom: 2rem; font-family: 'Instrument Serif', serif;">Guiding Principles</h3>
+        <div class="principles-grid">
+            <div class="principle-card">
+                <div class="principle-number">01</div>
+                <div class="principle-text">Start with essential value first</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">02</div>
+                <div class="principle-text">Ensure human co-creation</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">03</div>
+                <div class="principle-text">Incorporate a system thinking approach</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">04</div>
+                <div class="principle-text">Prioritize data consistency</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">05</div>
+                <div class="principle-text">Ensure ethical principles</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">06</div>
+                <div class="principle-text">Foster continuous improvement and innovation</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">07</div>
+                <div class="principle-text">Infrastructure matters: strengthen foundations</div>
+            </div>
+            <div class="principle-card">
+                <div class="principle-number">08</div>
+                <div class="principle-text">Guarantee explainability & auditability</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Architecture Components -->
+    <section class="components-section">
+        <h2>Knowledge Architecture</h2>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 2rem 0; color: var(--light-blue);">
+            We are not replacing systems—we are organizing them into a coherent knowledge layer with shared use, standard retrieval, governed logic, and explainable queries.
+        </p>
+
+        <div class="component-grid">
+            <div class="component-item">
+                <div class="component-title">Taxonomy</div>
+                <div class="component-desc">Semantic consistency across the organization</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Schema</div>
+                <div class="component-desc">Data integrity and synthesis</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Metadata</div>
+                <div class="component-desc">Searchability and consistency</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Use Cases</div>
+                <div class="component-desc">Operational relevance</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Information Flow</div>
+                <div class="component-desc">Traceability and accountability</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Semantic Guidance & Golden Queries</div>
+                <div class="component-desc">AI safety and explainability</div>
+            </div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 3rem; margin-top: 4rem; border-left: 4px solid var(--gold);">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--gold);">The Knowledge Architecture defines the logic of the system.</h3>
+            <p style="color: var(--light-blue);">The Technical Platform implements it.</p>
+        </div>
+    </section>
+
+    <!-- Technical Platform -->
+    <section class="components-section" style="background: var(--deep-blue);">
+        <h2>Technical Platform</h2>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 2rem 0; color: var(--light-blue);">
+            The technical backbone that implements the knowledge architecture—supporting data governance and agent deployment with security, reliability, and scalability.
+        </p>
+
+        <div class="component-grid">
+            <div class="component-item">
+                <div class="component-title">Compute Layer</div>
+                <div class="component-desc">Hosting Infrastructure (ECS) for scalable AI operations</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Security, Identity & Access Control</div>
+                <div class="component-desc">Secrets management and accessibility governance</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">CI/CD Pipelines</div>
+                <div class="component-desc">Automating workflows for continuous deployment</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Observability</div>
+                <div class="component-desc">Monitoring infrastructure and agent performance</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Data Infrastructure</div>
+                <div class="component-desc">Structured data storage and retrieval systems</div>
+            </div>
+            <div class="component-item">
+                <div class="component-title">Agent Design</div>
+                <div class="component-desc">Model-agnostic architecture (API-based)</div>
+            </div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 3rem; margin-top: 4rem; border-left: 4px solid var(--gold);">
+            <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--gold);">Our case study</h3>
+            <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--gold);">From Natural Language to Governed Answers</h3>
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;">
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">User Question</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Natural language query</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">Semantic Guidance</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Schema + JSON</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">Golden Queries</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Use case examples</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">SQL Execution</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Structured retrieval</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">User Answer</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Governed response</div>
+                </div>
+            </div>
+            <p style="color: var(--light-blue); margin-top: 2rem; font-size: 0.95rem;">The agent follows governed logic to ensure accurate, traceable, and explainable outputs.</p>
+
+            <!-- Adaptive Adoption -->
+            <h3 style="font-size: 1.5rem; margin-top: 4rem; margin-bottom: 1.5rem; color: var(--gold);">Adaptive Adoption</h3>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; color: var(--light-blue);">
+                A shift from architecture to adoption, where people, processes, and governance prepare the organization to use AI reliably. AI will only work if people, processes, and governance evolve with it.
+            </p>
+
+            <h4 style="font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--cream);">Three Levels of Change</h4>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem;">
+                <div style="display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem; align-items: start;">
+                    <div style="font-size: 1rem; font-weight: 700; color: var(--navy); padding: 0.8rem; background: var(--gold); text-align: center;">Individual</div>
+                    <div style="font-size: 0.95rem; color: var(--light-blue); line-height: 1.8;">New habits for tagging, documenting, and using the assistant</div>
+                </div>
+                <div style="display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem; align-items: start;">
+                    <div style="font-size: 1rem; font-weight: 700; color: var(--navy); padding: 0.8rem; background: var(--gold); text-align: center;">Team</div>
+                    <div style="font-size: 0.95rem; color: var(--light-blue); line-height: 1.8;">Shared templates, coordinated metadata, consistent workflow execution</div>
+                </div>
+                <div style="display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem; align-items: start;">
+                    <div style="font-size: 1rem; font-weight: 700; color: var(--navy); padding: 0.8rem; background: var(--gold); text-align: center;">Organization</div>
+                    <div style="font-size: 0.95rem; color: var(--light-blue); line-height: 1.8;">Governance roles, oversight, and standardized knowledge practices</div>
+                </div>
+            </div>
+
+            <!-- Stewardship Model -->
+            <h3 style="font-size: 1.5rem; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--gold);">Stewardship Model</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="background: rgba(255, 255, 255, 0.1); border: 2px solid var(--gold); padding: 2rem;">
+                    <div style="font-size: 1.1rem; font-weight: 600; color: var(--gold); margin-bottom: 1rem;">AI & Knowledge Oversight Group</div>
+                    <div style="font-size: 0.9rem; color: var(--light-blue);">Provides strategic, ethical, and operational oversight. Approves system changes, monitors KPIs, validates outputs.</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); border: 2px solid var(--gold); padding: 2rem;">
+                    <div style="font-size: 1.1rem; font-weight: 600; color: var(--gold); margin-bottom: 1rem;">Program Data Focal Points</div>
+                    <div style="font-size: 0.9rem; color: var(--light-blue);">Responsible for data quality, accuracy, and domain-specific governance at the program level.</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); border: 2px solid var(--gold); padding: 2rem;">
+                    <div style="font-size: 1.1rem; font-weight: 600; color: var(--gold); margin-bottom: 1rem;">ICT System Administration</div>
+                    <div style="font-size: 0.9rem; color: var(--light-blue);">Owns access control, RBAC, security, and ingestion reliability.</div>
+                </div>
+            </div>
+
+            <!-- Proven Value -->
+            <h3 style="font-size: 1.5rem; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--gold);">Proven Value at Pilot Scale</h3>
+            <p style="font-size: 1rem; margin-bottom: 2rem; color: var(--light-blue); text-align: center;">
+                Measurable efficiency gains in reporting, data retrieval, and team productivity
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem;">40-50%</div>
+                    <div style="font-size: 0.85rem; color: var(--cream); margin-bottom: 1rem;">Information Request Reduction</div>
+                    <div style="font-size: 0.8rem; color: var(--light-blue);">20-25 requests offloaded as pilot users self-serve</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem;">2.5 hrs</div>
+                    <div style="font-size: 0.85rem; color: var(--cream); margin-bottom: 1rem;">Time Saved per Report</div>
+                    <div style="font-size: 0.8rem; color: var(--light-blue);">From 4 hours to 1.5-2 hours with AI assistance</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem;">20-50 min</div>
+                    <div style="font-size: 0.85rem; color: var(--cream); margin-bottom: 1rem;">Search Time Reduction</div>
+                    <div style="font-size: 0.8rem; color: var(--light-blue);">Average query time drops from 30-60 min to 5-10 min</div>
+                </div>
+            </div>
+
+            <div style="background: var(--gold); color: var(--navy); padding: 2.5rem; margin-top: 2rem; text-align: center; border-radius: 4px;">
+                <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">$16K-$20K</div>
+                <div style="font-size: 1rem;">Per IMU staff in efficiency gains during pilot phase (60 users)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governance Model -->
+    <section class="governance-section" style="display: none;">
+        <h2>Our Case Study (continued)</h2>
+        <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--navy);">Adaptive Adoption</h3>
+            <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;">
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">User Question</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Natural language query</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">Semantic Guidance</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Schema + JSON</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">Golden Queries</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Use case examples</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">SQL Execution</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Structured retrieval</div>
+                </div>
+                <div style="color: var(--gold); font-size: 1.5rem;">→</div>
+                <div style="flex: 1; min-width: 150px; text-align: center; padding: 1rem; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                    <div style="color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;">User Answer</div>
+                    <div style="font-size: 0.85rem; color: var(--light-blue);">Governed response</div>
+                </div>
+            </div>
+            <p style="color: var(--light-blue); margin-top: 2rem; font-size: 0.95rem;">The agent follows governed logic to ensure accurate, traceable, and explainable outputs.</p>
+        </div>
+    </section>
+
+
+    <!-- Metrics Section -->
+    <section class="metrics-section" style="display: none;">
+        <h2>Proven Value at Pilot Scale</h2>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 2rem auto; text-align: center;">
+            Measurable efficiency gains in reporting, data retrieval, and team productivity
+        </p>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">40-50%</div>
+                <div class="metric-label">Information Request Reduction</div>
+                <div class="metric-detail">20-25 requests offloaded as pilot users self-serve</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">2.5 hrs</div>
+                <div class="metric-label">Time Saved per Report</div>
+                <div class="metric-detail">From 4 hours to 1.5-2 hours with AI assistance</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">20-50 min</div>
+                <div class="metric-label">Search Time Reduction</div>
+                <div class="metric-detail">Average query time drops from 30-60 min to 5-10 min</div>
+            </div>
+        </div>
+
+        <div class="savings-highlight">
+            <div class="savings-amount">$16K-$20K</div>
+            <div class="savings-desc">Per IMU staff in efficiency gains during pilot phase (60 users)</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-title">This isn't just an AI solution.<br>It's a transformation blueprint.</div>
+        <div style="max-width: 800px; margin: 2rem auto 3rem; font-size: 1.1rem; color: var(--light-blue); line-height: 1.8;">
+            If you're dealing with transformation challenges at your organization, we are here to help. Connect with us to explore how we can support your journey toward sustainable AI integration.
+        </div>
+        <div class="footer-team">
+            <a href="https://www.linkedin.com/in/akcastolor" target="_blank" style="color: var(--light-blue); text-decoration: none; transition: color 0.3s ease;">Karina Castolo Rodriguez</a> • 
+            <a href="https://www.linkedin.com/in/takshikajambhule/" target="_blank" style="color: var(--light-blue); text-decoration: none; transition: color 0.3s ease;">Takshika Jambhule</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.trap-card, .layer-card, .principle-card, .component-item, .metric-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+    </script>
+</body>
+</html>
